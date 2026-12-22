@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suivez bébé à deux · Sandy</title><link rel="icon" href="../icon.png">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#04121c;background-image:radial-gradient(90% 40% at 20% 0,#1c4a4d 0,transparent 70%),radial-gradient(80% 35% at 100% 0,#2c3560 0,transparent 70%);background-repeat:no-repeat;background-size:100% 900px;color:#dcebef;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:40px 20px 80px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:36px;font-size:20px;font-weight:600;color:#9ff5d6}
+header img{width:44px;height:44px;border-radius:11px}
+h1{font-size:32px;line-height:1.2;margin:0 0 16px;color:#fff}h2{font-size:21px;margin:36px 0 8px;color:#fff}
+a{color:#8ff0cd}li{margin:6px 0}ul{padding-left:22px}
+nav{margin-top:56px;padding-top:20px;border-top:1px solid #1d3a48;font-size:15px;display:flex;flex-wrap:wrap;gap:8px 20px}
+.button{display:block;margin:12px 0;padding:16px;border-radius:32px;text-align:center;text-decoration:none;font-weight:600;background:#8ff0cd;color:#04121c}
+.button.quiet{background:none;border:1.5px solid #8ff0cd;color:#dcebef}
+.code{font-size:28px;letter-spacing:3px;font-weight:600;color:#fff}
+</style></head><body><main>
+<header><img src="../icon.png" alt="">Sandy</header>
+<h1>Suivez bébé à deux</h1><p>On t'invite à suivre le sommeil de bébé dans Sandy.</p>
+<div id="invite" hidden><p>Ton code : <span class="code" id="code"></span></p>
+<a class="button" id="open" href="#">Ouvrir l'invitation dans Sandy</a></div>
+<p>Pas encore l'app ? Installe-la, puis touche « J'ai une invitation » et entre ce code.</p><a class="button quiet" href="https://apps.apple.com/app/id6850828297">Installer sur iPhone</a>
+<nav><a href="support.html">Aide</a><a href="privacy.html">Confidentialité</a><a href="terms.html">Conditions</a><a href="health-privacy.html">Données de santé (États-Unis)</a><a href="delete-account.html">Supprimer mon compte</a></nav></main><script>
+const code = new URLSearchParams(location.search).get('code') || '';
+if (/^SANDY-[A-Z0-9]{4}$/.test(code)) {
+  document.getElementById('code').textContent = code;
+  document.getElementById('open').href = 'sandy://invitation?code=' + code;
+  document.getElementById('invite').hidden = false;
+}
+</script></body></html>
