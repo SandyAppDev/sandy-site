@@ -48,7 +48,7 @@ select,input{width:100%;margin-top:8px;height:56px;border-radius:18px;border:1.5
 <div class="tool"><h2 style="margin:0">Want this done for you all day?</h2><p>Sandy recalculates after every nap, from your baby's last 3 days. The tailored schedule is part of Sandy+.</p><span class="btn off">Coming soon to iPhone</span></div></main>
 <footer><div class="w"><nav><a href="/en/support.html">Help and contact</a><a href="/en/privacy.html">Privacy</a><a href="/en/terms.html">Terms</a><a href="/en/health-privacy.html">Health data (US)</a><a href="/en/delete-account.html">Delete my account</a></nav>Sandy gives sleep guidance. It is not a medical device and does not replace advice from your pediatrician.</div></footer><script>
 const W=[[35, 60], [45, 75], [60, 90], [75, 105], [90, 120], [105, 150], [120, 165], [150, 210], [180, 240], [270, 330], [300, 360], [330, 390]],age=document.getElementById('age'),wake=document.getElementById('wake'),big=document.querySelector('#out .big');
-const f=m=>{m%=1440;const h=Math.floor(m/60),n=String(m%60).padStart(2,'0');return (h%12||12)+":"+n+(h<12?" AM":" PM")};
+const f=m=>{m%=1440;const h=Math.floor(m/60),n=String(m%60).padStart(2,'0');return (h%12||12)+":"+n+(h<12?"\u00a0AM":"\u00a0PM")};
 function go(){if(!wake.value){big.textContent='–';return}const p=wake.value.split(':'),m=p[0]*60+ +p[1],w=W[age.value];big.textContent=f(m+w[0])+' and '+f(m+w[1])}
 const d=new Date();wake.value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');age.oninput=wake.oninput=go;go();document.getElementById('tool').hidden=false
 </script></body></html>

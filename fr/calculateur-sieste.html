@@ -48,7 +48,7 @@ select,input{width:100%;margin-top:8px;height:56px;border-radius:18px;border:1.5
 <div class="tool"><h2 style="margin:0">Et si ça se calculait tout seul ?</h2><p>Sandy recalcule après chaque sieste, selon les 3 derniers jours de ton bébé. Le planning personnalisé fait partie de Sandy+.</p><span class="btn off">Bientôt sur iPhone</span></div></main>
 <footer><div class="w"><nav><a href="/fr/support.html">Aide et contact</a><a href="/fr/privacy.html">Confidentialité</a><a href="/fr/terms.html">Conditions</a><a href="/fr/health-privacy.html">Données de santé (États-Unis)</a><a href="/fr/delete-account.html">Supprimer mon compte</a></nav>Sandy donne des repères de sommeil. Ce n'est pas un dispositif médical et il ne remplace pas l'avis de ton pédiatre.</div></footer><script>
 const W=[[35, 60], [45, 75], [60, 90], [75, 105], [90, 120], [105, 150], [120, 165], [150, 210], [180, 240], [270, 330], [300, 360], [330, 390]],age=document.getElementById('age'),wake=document.getElementById('wake'),big=document.querySelector('#out .big');
-const f=m=>{m%=1440;const h=Math.floor(m/60),n=String(m%60).padStart(2,'0');return h+" h "+n};
+const f=m=>{m%=1440;const h=Math.floor(m/60),n=String(m%60).padStart(2,'0');return h+"\u00a0h\u00a0"+n};
 function go(){if(!wake.value){big.textContent='–';return}const p=wake.value.split(':'),m=p[0]*60+ +p[1],w=W[age.value];big.textContent=f(m+w[0])+' et '+f(m+w[1])}
 const d=new Date();wake.value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');age.oninput=wake.oninput=go;go();document.getElementById('tool').hidden=false
 </script></body></html>
